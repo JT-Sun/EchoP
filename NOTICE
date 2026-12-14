@@ -1,0 +1,17 @@
+Echo Planning for Autonomous Driving (EchoP)
+
+The nuScenes implementation builds on Navigation-Guided Sparse Scene
+Representation for End-to-End Autonomous Driving (SSR) by Peidong Li
+and Dixiao Cui, Zhijia Technology.
+https://github.com/PeidongLi/SSR/tree/9b17910e1f86c6f324583efd71045b3b8eb1819e
+
+The SSR distribution includes the Apache License 2.0 reproduced in LICENSE.
+Existing copyright and attribution notices are retained. Adaptations include
+the Echo pass, BEV reconstruction losses, temporal data handling, EMA hooks,
+configuration and evaluation tooling. The SSR registry names and module
+layout are retained for compatibility.
+
+The implementation also builds on VAD, BEVFormer, MMDetection3D, MMCV,
+StreamPETR and TokenLearner. See source headers for individual credits.
+Bench2Drive, CARLA, nuScenes, and pretrained models are external resources
+distributed separately under their own terms.
