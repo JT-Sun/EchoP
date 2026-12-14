@@ -1,3 +1,4 @@
+# Modified for EchoP. See NOTICE for provenance.
 import torch
 import numpy as np
 import torch.nn as nn
@@ -207,8 +208,7 @@ class SSRPerceptionTransformer(BaseModule):
         xavier_init(self.map_reference_points, distribution='uniform', bias=0.)
         xavier_init(self.can_bus_mlp, distribution='uniform', bias=0.)
 
-    # TODO apply fp16 to this module cause grad_norm NAN
-    # @auto_fp16(apply_to=('mlvl_feats', 'bev_queries', 'prev_bev', 'bev_pos'))
+    # Keep full precision here to avoid nonfinite gradient norms.
     def get_bev_features(
             self,
             mlvl_feats,
@@ -307,8 +307,7 @@ class SSRPerceptionTransformer(BaseModule):
 
         return bev_embed
 
-    # TODO apply fp16 to this module cause grad_norm NAN
-    # @auto_fp16(apply_to=('mlvl_feats', 'bev_queries', 'object_query_embed', 'prev_bev', 'bev_pos'))
+    # Keep full precision here to avoid nonfinite gradient norms.
     def forward(self,
                 mlvl_feats,
                 bev_queries,

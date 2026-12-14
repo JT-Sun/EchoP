@@ -152,15 +152,6 @@ class PlanningMetric():
                         poly_region = self._get_poly_region_in_image(param)
                         cv2.fillPoly(pedestrian[t], [poly_region], 1.0)
 
-        # vis for debug
-        # plt.figure('debug')
-        # for i in range(T):
-        #     plt.subplot(2,T,i+1)
-        #     plt.imshow(segmentation[i])
-        #     plt.subplot(2,T,i+1+T)
-        #     plt.imshow(pedestrian[i])
-        # plt.close()
-
         return segmentation, pedestrian
 
     def _get_poly_region_in_image(self,param):
@@ -325,28 +316,6 @@ class PlanningMetric():
                 np.logical_and(cc >= 0, cc < self.bev_dimension[1]),
             )
             collision[t] = np.any(segmentation[t, rr[I], cc[I]].cpu().numpy())
-
-        # vis for debug
-        # obs_occ = copy.deepcopy(segmentation)
-        # ego_occ = torch.zeros_like(obs_occ)
-        # for t in range(n_future):
-        #     rr = r[t]
-        #     cc = c[t]
-        #     I = np.logical_and(
-        #         np.logical_and(rr >= 0, rr < self.bev_dimension[0]),
-        #         np.logical_and(cc >= 0, cc < self.bev_dimension[1]),
-        #     )
-        #     ego_occ[t, rr[I], cc[I]]=1
-
-        # plt.figure()
-        # for i in range(6):
-        #     plt.subplot(2,6,i+1)
-        #     plt.imshow(obs_occ[i])
-        #     plt.subplot(2,6,i+7)
-        #     plt.imshow(ego_occ[i])
-        # if input_gt:
-        # else:
-        # plt.close()
 
         return torch.from_numpy(collision).to(device=traj.device)
 

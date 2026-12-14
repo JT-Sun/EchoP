@@ -1,6 +1,6 @@
 # Environment setup
 
-The archived training log records Python 3.8, PyTorch 1.9.1, CUDA 11.1, MMCV 1.4.0 and MMDetection3D 0.17.1. Use a Linux machine with an NVIDIA GPU, a CUDA 11.1 development toolkit and a compatible C++ compiler. The compiled operators require a matching PyTorch and CUDA build.
+The training environment uses Python 3.8, PyTorch 1.9.1, CUDA 11.1, MMCV 1.4.0 and MMDetection3D 0.17.1. Use a Linux machine with an NVIDIA GPU, a CUDA 11.1 development toolkit and a compatible C++ compiler. The compiled operators require a matching PyTorch and CUDA build.
 
 ## Create the environment
 
@@ -19,7 +19,7 @@ python -m pip install --no-build-isolation \
   'git+https://github.com/open-mmlab/mmdetection3d.git@v0.17.1'
 ```
 
-The [requirements](../requirements.txt) select the training dependencies from the archived environment. Install the full CUDA build of MMCV only once. A separate checkout of SSR is unnecessary.
+Use [requirements.txt](../requirements.txt) with the CUDA build of MMCV. The repository includes the SSR plugin components used by EchoP.
 
 ## Verify the plugin
 
@@ -36,4 +36,4 @@ PY
 python -m unittest discover -s tests -v
 ```
 
-The unit tests need only CPU PyTorch and the standard library. They check command reversal, configuration values and route validation. The plugin import additionally exercises CUDA extension loading. Continue with [nuScenes preparation](prepare_dataset.md).
+CPU PyTorch is sufficient for the command, configuration and route tests. The temporal queue tests also require the MMDetection3D plugin. The plugin import checks CUDA extension loading. Continue with [nuScenes preparation](prepare_dataset.md).

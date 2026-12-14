@@ -1,3 +1,4 @@
+# Modified for EchoP. See NOTICE for provenance.
 import random
 import warnings
 
@@ -120,7 +121,7 @@ def custom_train_detector(model,
                 logger=logger,
                 meta=meta))
 
-    # an ugly workaround to make .log and .log.json filenames the same
+    # Use the same timestamp for text and JSON logs.
     runner.timestamp = timestamp
 
     # fp16 setting

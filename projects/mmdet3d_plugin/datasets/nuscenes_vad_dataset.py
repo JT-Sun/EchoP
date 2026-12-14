@@ -167,14 +167,12 @@ class LiDARInstanceLines(object):
         instances_list = []
         is_poly = False
         # is_line = False
-        # import pdb;pdb.set_trace()
         for fixed_num_pts in fixed_num_sampled_points:
             # [fixed_num, 2]
             is_poly = fixed_num_pts[0].equal(fixed_num_pts[-1])
             fixed_num = fixed_num_pts.shape[0]
             shift_pts_list = []
             if is_poly:
-                # import pdb;pdb.set_trace()
                 for shift_right_i in range(fixed_num):
                     shift_pts_list.append(fixed_num_pts.roll(shift_right_i,0))
             else:
@@ -205,7 +203,6 @@ class LiDARInstanceLines(object):
         instances_list = []
         is_poly = False
         # is_line = False
-        # import pdb;pdb.set_trace()
         for fixed_num_pts in fixed_num_sampled_points:
             # [fixed_num, 2]
             is_poly = fixed_num_pts[0].equal(fixed_num_pts[-1])
@@ -271,7 +268,6 @@ class LiDARInstanceLines(object):
                     shift_instance = LineString(shift_pts)
                     shift_sampled_points = np.array([list(shift_instance.interpolate(distance).coords) for distance in distances]).reshape(-1, 2)
                     shift_pts_list.append(shift_sampled_points)
-                # import pdb;pdb.set_trace()
             else:
                 sampled_points = np.array([list(instance.interpolate(distance).coords) for distance in distances]).reshape(-1, 2)
                 flip_sampled_points = np.flip(sampled_points, axis=0)
@@ -338,7 +334,6 @@ class LiDARInstanceLines(object):
                     shift_instance = LineString(shift_pts)
                     shift_sampled_points = np.array([list(shift_instance.interpolate(distance).coords) for distance in distances]).reshape(-1, 2)
                     shift_pts_list.append(shift_sampled_points)
-                # import pdb;pdb.set_trace()
             else:
                 sampled_points = np.array([list(instance.interpolate(distance).coords) for distance in distances]).reshape(-1, 2)
                 flip_sampled_points = np.flip(sampled_points, axis=0)
@@ -347,7 +342,6 @@ class LiDARInstanceLines(object):
 
             multi_shifts_pts = np.stack(shift_pts_list,axis=0)
             shifts_num,_,_ = multi_shifts_pts.shape
-            # import pdb;pdb.set_trace()
             if shifts_num > 2*final_shift_num:
                 index = np.random.choice(shift_num, final_shift_num, replace=False)
                 flip0_shifts_pts = multi_shifts_pts[index]
@@ -379,7 +373,6 @@ class LiDARInstanceLines(object):
         instances_list = []
         is_poly = False
         # is_line = False
-        # import pdb;pdb.set_trace()
         for fixed_num_pts in fixed_num_sampled_points:
             # [fixed_num, 2]
             is_poly = fixed_num_pts[0].equal(fixed_num_pts[-1])
@@ -428,14 +421,12 @@ class LiDARInstanceLines(object):
         instances_list = []
         is_poly = False
         # is_line = False
-        # import pdb;pdb.set_trace()
         for fixed_num_pts in fixed_num_sampled_points:
             # [fixed_num, 2]
             is_poly = fixed_num_pts[0].equal(fixed_num_pts[-1])
             fixed_num = fixed_num_pts.shape[0]
             shift_pts_list = []
             if is_poly:
-                # import pdb;pdb.set_trace()
                 for shift_right_i in range(fixed_num):
                     shift_pts_list.append(fixed_num_pts.roll(shift_right_i,0))
             else:
@@ -521,7 +512,6 @@ class VectorizedLocalMap(object):
 
         patch_box = (map_pose[0], map_pose[1], self.patch_size[0], self.patch_size[1])
         patch_angle = quaternion_yaw(rotation) / np.pi * 180
-        # import pdb;pdb.set_trace()
         vectors = []
         for vec_class in self.vec_classes:
             if vec_class == 'divider':
@@ -534,14 +524,11 @@ class VectorizedLocalMap(object):
                 ped_geom = self.get_map_geom(patch_box, patch_angle, self.ped_crossing_classes, location)
                 # ped_vector_list = self.ped_geoms_to_vectors(ped_geom)
                 ped_instance_list = self.ped_poly_geoms_to_instances(ped_geom)
-                # import pdb;pdb.set_trace()
                 for instance in ped_instance_list:
                     vectors.append((instance, self.CLASS2LABEL.get('ped_crossing', -1)))
             elif vec_class == 'boundary':
                 polygon_geom = self.get_map_geom(patch_box, patch_angle, self.polygon_classes, location)
-                # import pdb;pdb.set_trace()
                 poly_bound_list = self.poly_geoms_to_instances(polygon_geom)
-                # import pdb;pdb.set_trace()
                 for contour in poly_bound_list:
                     vectors.append((contour, self.CLASS2LABEL.get('contours', -1)))
             else:
@@ -566,16 +553,13 @@ class VectorizedLocalMap(object):
             gt_vecs_label=gt_labels,
 
         )
-        # import pdb;pdb.set_trace()
         return anns_results
 
     def get_map_geom(self, patch_box, patch_angle, layer_names, location):
         map_geom = []
         for layer_name in layer_names:
             if layer_name in self.line_classes:
-                # import pdb;pdb.set_trace()
                 geoms = self.get_divider_line(patch_box, patch_angle, layer_name, location)
-                # import pdb;pdb.set_trace()
                 # geoms = self.map_explorer[location]._get_layer_line(patch_box, patch_angle, layer_name)
                 map_geom.append((layer_name, geoms))
             elif layer_name in self.polygon_classes:
@@ -654,7 +638,6 @@ class VectorizedLocalMap(object):
         return self._one_type_line_geom_to_vectors(results)
 
     def ped_poly_geoms_to_instances(self, ped_geom):
-        # import pdb;pdb.set_trace()
         ped = ped_geom[0][1]
         union_segments = ops.unary_union(ped)
         max_x = self.patch_size[1] / 2
@@ -868,7 +851,6 @@ class VectorizedLocalMap(object):
 
             # tmpdistances = np.linspace(0, line.length, 2)
             # tmpsampled_points = np.array([list(line.interpolate(tmpdistance).coords) for tmpdistance in tmpdistances]).reshape(-1, 2)
-        # import pdb;pdb.set_trace()
         # if self.normalize:
         #     sampled_points = sampled_points / np.array([self.patch_size[1], self.patch_size[0]])
 
@@ -992,12 +974,16 @@ class VADCustomNuScenesDataset(NuScenesDataset):
         use_pkl_result=False,
         custom_eval_version='vad_nusc_detection_cvpr_2019',
         samples_per_gpu=None,
+        history_padding="causal",
         *args,
         **kwargs
     ):
         super().__init__(*args, **kwargs)
         self.queue_length = queue_length
         self.future_offset = future_offset
+        if history_padding not in ("causal", "archive"):
+            raise ValueError("history_padding must be causal or archive")
+        self.history_padding = history_padding
         self.overlap_test = overlap_test
         self.bev_size = bev_size
         self.with_attr = with_attr
@@ -1068,7 +1054,6 @@ class VADCustomNuScenesDataset(NuScenesDataset):
                                 padding_value=0, cpu_only=False
                   'gt_bboxes_3d': stack=False, cpu_only=True
         '''
-        # import pdb;pdb.set_trace()
         lidar2ego = np.eye(4)
         lidar2ego[:3,:3] = Quaternion(input_dict['lidar2ego_rotation']).rotation_matrix
         lidar2ego[:3, 3] = input_dict['lidar2ego_translation']
@@ -1142,8 +1127,6 @@ class VADCustomNuScenesDataset(NuScenesDataset):
         data_queue.insert(0, example)
 
         future_index = index + self.future_offset
-        # if future_index > len(self.data_infos) - 1:
-        #     return None
         future_index = min(future_index, len(self.data_infos) - 1)
         input_dict = self.get_data_info(future_index)
         if input_dict is None:
@@ -1156,7 +1139,13 @@ class VADCustomNuScenesDataset(NuScenesDataset):
                     ((example is None or ~(example['gt_labels_3d']._data != -1).any()) or \
                         (example is None or ~(example['map_gt_labels_3d']._data != -1).any())):
                 return None
+        elif self.history_padding == "causal":
+            # union2one updates pose metadata in place. Keep the two slots independent.
+            example = copy.deepcopy(data_queue[0])
         data_queue.append(example)
+        if self.history_padding == "causal":
+            # Pad from the current frame until the first valid history sample.
+            example = data_queue[0]
         for i in prev_indexs_list:
             i = max(0, i)
             input_dict = self.get_data_info(i)

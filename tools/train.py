@@ -181,9 +181,7 @@ def main():
     # init the logger before other steps
     timestamp = time.strftime('%Y%m%d_%H%M%S', time.localtime())
     log_file = osp.join(cfg.work_dir, f'{timestamp}.log')
-    # specify logger name, if we still use 'mmdet', the output info will be
-    # filtered and won't be saved in the log_file
-    # TODO: ugly workaround to judge whether we are training det or seg model
+    # Match the logger namespace to the model registry.
     if cfg.model.type in ['EncoderDecoder3D']:
         logger_name = 'mmseg'
     else:

@@ -1,4 +1,4 @@
-# EchoP nuScenes. Adapted from the archived four-GPU EMA configuration.
+# EchoP on nuScenes (four GPUs, one sample per GPU).
 plugin = True
 plugin_dir = 'projects/mmdet3d_plugin/'
 
@@ -37,7 +37,7 @@ _ffn_dim_ = _dim_*2
 _num_levels_ = 1
 bev_h_ = 100
 bev_w_ = 100
-queue_length = 3 # each sequence contains `queue_length` frames.
+queue_length = 3 # History and current frame, excluding the future target.
 total_epochs = 12
 
 model = dict(
@@ -237,7 +237,7 @@ model = dict(
             type='HungarianAssigner3D',
             cls_cost=dict(type='FocalLossCost', weight=2.0),
             reg_cost=dict(type='BBox3DL1Cost', weight=0.25),
-            iou_cost=dict(type='IoUCost', weight=0.0), # Fake cost. This is just to make it compatible with DETR head.
+            iou_cost=dict(type='IoUCost', weight=0.0), # DETR requires this field. Zero weight disables the IoU term.
             pc_range=point_cloud_range),
         map_assigner=dict(
             type='MapHungarianAssigner3D',
@@ -308,7 +308,8 @@ data = dict(
         bev_size=(bev_h_, bev_w_),
         pc_range=point_cloud_range,
         queue_length=queue_length,
-        future_offset=3,  # Dataset indices, as in the original loader.
+        history_padding="causal",
+        future_offset=3,  # Offset in dataset entries.
         map_classes=map_classes,
         map_fixed_ptsnum_per_line=map_fixed_ptsnum_per_gt_line,
         map_eval_use_same_gt_sample_num_flag=map_eval_use_same_gt_sample_num_flag,
@@ -393,5 +394,5 @@ load_from = None
 resume_from = None
 workflow = [('train', 1)]
 
-# The archival runtime schedules validation after the training horizon.
+# Run evaluation separately after training.
 evaluation = dict(interval=24)

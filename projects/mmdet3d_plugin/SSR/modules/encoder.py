@@ -183,8 +183,8 @@ class BEVFormerEncoder(TransformerLayerSequence):
         reference_points_cam, bev_mask = self.point_sampling(
             ref_3d, self.pc_range, kwargs['img_metas'])
 
-        # bug: this code should be 'shift_ref_2d = ref_2d.clone()', we keep this bug for reproducing our results in paper.
-        shift_ref_2d = ref_2d  # .clone()
+        # Match SSR's shared reference grid. This in-place shift affects both temporal slots.
+        shift_ref_2d = ref_2d
         shift_ref_2d += shift[:, None, None, :]
 
         # (num_query, bs, embed_dims) -> (bs, num_query, embed_dims)

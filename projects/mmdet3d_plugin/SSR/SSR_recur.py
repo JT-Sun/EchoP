@@ -382,7 +382,6 @@ class SSR(MVXTwoStageDetector):
         ego_fut_masks = ego_fut_masks[:, -2, ...]
 
         prev_img_metas = copy.deepcopy(img_metas)
-        # next_img_metas = copy.deepcopy(img_metas)
         next_img_metas = [each[len_queue-1] for each in img_metas]
 
         prev_bev = self.obtain_history_bev(prev_img, prev_img_metas, prev_cmd) if len_queue > 1 else None
@@ -538,7 +537,6 @@ class SSR(MVXTwoStageDetector):
             bbox_results.append(bbox_result)
 
         assert len(bbox_results) == 1, 'only support batch_size=1 now'
-        # score_threshold = 0.6
         with torch.no_grad():
             gt_bbox = gt_bboxes_3d[0][0]
             gt_map_bbox = map_gt_bboxes_3d[0]
@@ -592,12 +590,6 @@ class SSR(MVXTwoStageDetector):
             'plan_obj_box_col_1s':0,
             'plan_obj_box_col_2s':0,
             'plan_obj_box_col_3s':0,
-            # 'plan_obj_col_plus_1s':0,
-            # 'plan_obj_col_plus_2s':0,
-            # 'plan_obj_col_plus_3s':0,
-            # 'plan_obj_box_col_plus_1s':0,
-            # 'plan_obj_box_col_plus_2s':0,
-            # 'plan_obj_box_col_plus_3s':0,
         }
         metric_dict['fut_valid_flag'] = fut_valid_flag
         future_second = 3
@@ -623,9 +615,6 @@ class SSR(MVXTwoStageDetector):
                     pred_ego_fut_trajs[:, :cur_time].detach(),
                     gt_ego_fut_trajs[:, :cur_time],
                     occupancy)
-                #     pred_ego_fut_trajs[:, :cur_time].detach(),
-                #     gt_ego_fut_trajs[:, :cur_time],
-                #     segmentation_plus)
                 metric_dict['plan_L2_{}s'.format(i+1)] = traj_L2
                 metric_dict['plan_obj_col_{}s'.format(i + 1)] = obj_coll.mean().item()
                 metric_dict['plan_obj_box_col_{}s'.format(i + 1)] = obj_box_coll.mean().item()
